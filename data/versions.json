@@ -1,7 +1,7 @@
 {
   "meta": {
     "schemaVersion": 1,
-    "updatedAt": "2026-11-26T16:30:57+08:00",
+    "updatedAt": "2026-11-30T14:26:49+08:00",
     "updatedBy": "admin",
     "siteName": "泉心泉意 · 软件版本中心"
   },
@@ -21,6 +21,27 @@
       "owner": "",
       "archived": false,
       "releases": [
+        {
+          "version": "V3.4.0",
+          "screenVersion": "V6.7.5",
+          "date": "2026-11-30T14:23:36",
+          "channel": "stable",
+          "status": "normal",
+          "tags": [],
+          "readme": "26/11/30 8.6 qxqy_f407_frtos_20261130（加热制冷-原算法）\n单片机版本：V3.4.0，串口屏版本：V6.7.5\n1，下加热板的温度限制设置为108℃",
+          "changelog": [],
+          "download": {
+            "type": "baidupan",
+            "url": "https://pan.baidu.com/s/1Ik7VDHbgK8vxHluikLwaoA",
+            "password": "apbs  --",
+            "fileName": "金属浴B5-MAX软件-V3.4.0-261130",
+            "fileSize": "30.24MB",
+            "sha256": "",
+            "mirror": ""
+          },
+          "internalNote": "",
+          "id": "rel_mx2vxwt5_pt5h2x"
+        },
         {
           "version": "V3.3.9",
           "screenVersion": "V6.7.5",
