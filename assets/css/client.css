@@ -253,6 +253,32 @@
   line-height: 1.62;
 }
 .version-table td.col-actions { white-space: nowrap; }
+/* 下载列：按钮 + 「提取码已并入」提示（一个按钮完成下载） */
+.version-table td.col-actions .dl-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.version-table td.col-actions .dl-cell-pwd {
+  font-size: 10.5px;
+  color: var(--muted);
+  font-family: var(--mono);
+  letter-spacing: .02em;
+  line-height: 1.55;
+  white-space: normal;
+  text-align: right;
+}
+.version-table td.col-actions .dl-cell-pwd code {
+  color: var(--warn);
+  font-weight: 760;
+  background: var(--warn-soft);
+  border: 1px dashed rgba(251, 191, 36, .55);
+  border-radius: 4px;
+  padding: 0 5px;
+  margin: 0 3px;
+  text-shadow: 0 0 10px rgba(251, 191, 36, .45);
+}
 .version-table tr.expandable { cursor: pointer; }
 .version-table tr.expanded {
   background: var(--primary-soft) !important;
@@ -448,6 +474,8 @@ tr.expanded .caret { transform: rotate(90deg); color: var(--accent); text-shadow
   .version-table td.col-summary { max-width: none; }
   .version-table td.col-actions { justify-content: flex-start; padding-top: 9px; }
   .version-table td.col-actions::before { display: none; }
+  .version-table td.col-actions .dl-cell { align-items: flex-start; }
+  .version-table td.col-actions .dl-cell-pwd { text-align: left; }
   .version-table td.col-caret { display: none; }
   .detail-row > td { display: block; padding: 0 !important; }
   .detail-inner { padding: 15px 15px 17px; }

@@ -25,6 +25,20 @@
     showArchived: false
   };
 
+  /* ================= 工具 ================= */
+
+  /**
+   * 下载链接 + 提取码 一键合并：
+   * 百度网盘分享链接支持 ?pwd= 参数，打开时自动填入提取码，
+   * 工厂师傅点一下「下载」即可，无需再单独复制/输入提取码。
+   * 链接里已带 pwd 参数时原样返回；无提取码时也原样返回。
+   */
+  function mergedPanUrl(url, pwd) {
+    if (!url || !pwd) return url || '';
+    if (/[?&]pwd=/i.test(url)) return url;
+    return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'pwd=' + encodeURIComponent(pwd);
+  }
+
   /* ================= 初始化 ================= */
 
   function init() {
@@ -266,7 +280,7 @@
     cols.push({ key: 'date', label: '上传时间', style: 'width:136px' });
     cols.push({ key: 'channel', label: '通道', style: 'width:84px' });
     cols.push({ key: 'summary', label: '版本说明' });
-    cols.push({ key: 'actions', label: '下载', cls: 'right', style: 'width:186px' });
+    cols.push({ key: 'actions', label: '下载', cls: 'right', style: 'width:206px' });
     return cols;
   }
 
@@ -399,13 +413,21 @@
           }).join('') + '</div>' : '') +
         '</td>';
       case 'actions':
+        // 下载与提取码合并为一个按钮：链接里已带上 ?pwd=提取码，
+        // 点开即自动填入，工厂师傅无需再手动输入提取码。
+        if (!d.url) {
+          return '<td class="col-actions right" data-label="下载"><span class="muted small">无下载链接</span></td>';
+        }
         return '<td class="col-actions right" data-label="下载">' +
-          (d.url
-            ? '<a class="btn btn-sm btn-primary" href="' + VH.escapeHtml(d.url) + '" target="_blank" rel="noopener noreferrer" data-noexpand="1">⬇ 下载</a> ' +
-              (d.password
-                ? '<button type="button" class="btn btn-sm" data-copy="' + VH.escapeHtml(d.password) + '" data-noexpand="1" title="复制提取码 ' + VH.escapeHtml(d.password) + '">🔑 提取码</button>'
-                : '')
-            : '<span class="muted small">无下载链接</span>') +
+          '<div class="dl-cell">' +
+            '<a class="btn btn-sm btn-primary" href="' + VH.escapeHtml(mergedPanUrl(d.url, d.password)) +
+              '" target="_blank" rel="noopener noreferrer" data-noexpand="1" ' +
+              'title="下载链接已并入提取码，打开即可自动填入">⬇ 下载</a>' +
+            (d.password
+              ? '<span class="dl-cell-pwd" data-noexpand="1">提取码 <code>' + VH.escapeHtml(d.password) +
+                '</code> 已并入链接 · 点击自动填入，无需手动输入</span>'
+              : '') +
+          '</div>' +
         '</td>';
       default:
         return '';
@@ -454,15 +476,19 @@
       '<div class="dl-info">' +
         '<div class="dl-title">' + VH.escapeHtml(d.fileName || (rel.version + ' 发布包')) + '</div>' +
         '<div class="dl-sub">' +
-          (d.url ? '下载源：百度网盘' + (d.fileSize ? ' · 大小：' + VH.escapeHtml(d.fileSize) : '') : '管理员尚未填写下载链接') +
+          (d.url
+            ? '下载源：百度网盘' +
+              (d.password ? ' · 提取码已并入链接，打开即自动填入' : '') +
+              (d.fileSize ? ' · 大小：' + VH.escapeHtml(d.fileSize) : '')
+            : '管理员尚未填写下载链接') +
         '</div>' +
       '</div>' +
       (d.password
-        ? '<span class="pwd-chip" title="提取码">🔑 ' + VH.escapeHtml(d.password) + '</span>' +
-          '<button type="button" class="btn btn-sm" data-copy="' + VH.escapeHtml(d.password) + '">复制提取码</button>'
+        ? '<span class="pwd-chip" title="提取码已并入下载链接，无需手动输入">🔑 ' + VH.escapeHtml(d.password) + '</span>'
         : '') +
       (d.url
-        ? '<a class="btn btn-sm btn-primary" href="' + VH.escapeHtml(d.url) + '" target="_blank" rel="noopener noreferrer">前往下载 ↗</a>'
+        ? '<a class="btn btn-sm btn-primary" href="' + VH.escapeHtml(mergedPanUrl(d.url, d.password)) +
+          '" target="_blank" rel="noopener noreferrer" title="下载链接已并入提取码，打开即可自动填入">前往下载 ↗</a>'
         : '') +
     '</div>';
 
@@ -523,8 +549,8 @@
       return;
     }
 
-    // 链接等不触发展开
-    if (target.getAttribute && target.getAttribute('data-noexpand')) return;
+    // 链接、提取码提示等不触发展开（用 closest 兼容嵌套子元素点击）
+    if (target.closest && target.closest('[data-noexpand]')) return;
     if (target.closest && target.closest('a')) return;
 
     var tr = target.closest ? target.closest('tr.expandable') : null;
