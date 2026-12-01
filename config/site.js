@@ -11,15 +11,23 @@
  */
 window.__SITE_CONFIG__ = {
   /* ---------- 账号与角色 ---------- */
+  // 两种密码写法都支持：
+  //   明文：{ user: '002', pass: '002', ... }
+  //   哈希：{ user: '002', passHash: 'SHA-256 十六进制值', ... }   ← 推荐
+  // passHash 是密码 SHA-256 后的值，源码里不再暴露明文密码。
+  // 想加账号（如 002 / 002）：在 accounts 数组里照格式加一行即可。
+  // ⚠️ 前端鉴权属于「软隔离」，仅用于内部台账，勿存放机密数据。
   accounts: [
-    { user: 'admin', pass: 'admin', role: 'admin',  label: '管理员' },
-    { user: '001',   pass: '001',   role: 'client', label: '客户端用户' }
+    // 管理员密码已加密（SHA-256 哈希）存储，登录方式不变：登录页输入 admin / 原密码即可。
+    // 若要更换管理员密码：在浏览器控制台执行 VH.sha256('新密码')，把结果替换下面的 passHash。
+    { user: 'admin', passHash: '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918', role: 'admin',  label: '管理员' },
+    { user: '001',   pass: '001',     role: 'client', label: '客户端用户' }
     // { user: '002', pass: '002', role: 'client', label: '客户端用户2' }
   ],
 
   /* ---------- 站点信息 ---------- */
   site: {
-    name: '泉心泉意 · 软件版本中心',
+    name: '泉心品 · 软件版本中心',
     subtitle: 'Software Version Hub',
     footer: '数据存储于 GitHub 仓库 · 由 GitHub Pages 托管',
     loginNotice: '内部使用站点，请勿外传账号信息。'

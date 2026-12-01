@@ -9,7 +9,7 @@ window.__SITE_DATA__ = {
     "schemaVersion": 1,
     "updatedAt": "2026-12-01T09:43:54+08:00",
     "updatedBy": "admin",
-    "siteName": "泉心泉意 · 软件版本中心"
+    "siteName": "泉心品 · 软件版本中心"
   },
   "projects": [
     {

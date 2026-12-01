@@ -1,8 +1,12 @@
 /**
  * auth.js —— 登录校验、会话管理、页面守卫
  *
- * ⚠️ 前端「软隔离」：账号密码存在于静态文件中，无法抵御查看源码者。
- *    仅用于内部台账的身份区分，请勿在本站存放机密数据。
+ * 账号密码支持两种存储方式（见 config/site.js）：
+ *   pass      —— 明文（兼容老配置）
+ *   passHash  —— SHA-256 哈希（推荐，网页源码里看不到明文密码）
+ *
+ * ⚠️ 前端「软隔离」：passHash 只能防止「看一眼源码」就知道密码，
+ *    无法抵御有意破解者，仅用于内部台账，请勿存放机密数据。
  */
 (function (global) {
   'use strict';
@@ -86,7 +90,13 @@
     var accounts = cfg().accounts || [];
     var hit = null;
     for (var i = 0; i < accounts.length; i++) {
-      if (accounts[i].user === user && accounts[i].pass === pass) { hit = accounts[i]; break; }
+      var acc = accounts[i];
+      if (acc.user !== user) continue;
+      // passHash（SHA-256 哈希）优先；老配置的明文 pass 仍然支持
+      var passOk = acc.passHash
+        ? (VH.sha256(pass) === String(acc.passHash).toLowerCase())
+        : (acc.pass !== undefined && acc.pass === pass);
+      if (passOk) { hit = acc; break; }
     }
 
     if (!hit) {
