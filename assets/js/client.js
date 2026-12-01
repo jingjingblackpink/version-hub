@@ -280,7 +280,7 @@
     cols.push({ key: 'date', label: '上传时间', style: 'width:136px' });
     cols.push({ key: 'channel', label: '通道', style: 'width:84px' });
     cols.push({ key: 'summary', label: '版本说明' });
-    cols.push({ key: 'actions', label: '下载', cls: 'right', style: 'width:206px' });
+    cols.push({ key: 'actions', label: '下载', cls: 'right', style: 'width:186px' });
     return cols;
   }
 
@@ -419,15 +419,9 @@
           return '<td class="col-actions right" data-label="下载"><span class="muted small">无下载链接</span></td>';
         }
         return '<td class="col-actions right" data-label="下载">' +
-          '<div class="dl-cell">' +
-            '<a class="btn btn-sm btn-primary" href="' + VH.escapeHtml(mergedPanUrl(d.url, d.password)) +
-              '" target="_blank" rel="noopener noreferrer" data-noexpand="1" ' +
-              'title="下载链接已并入提取码，打开即可自动填入">⬇ 下载</a>' +
-            (d.password
-              ? '<span class="dl-cell-pwd" data-noexpand="1">提取码 <code>' + VH.escapeHtml(d.password) +
-                '</code> 已并入链接 · 点击自动填入，无需手动输入</span>'
-              : '') +
-          '</div>' +
+          '<a class="btn btn-sm btn-primary" href="' + VH.escapeHtml(mergedPanUrl(d.url, d.password)) +
+            '" target="_blank" rel="noopener noreferrer" data-noexpand="1" ' +
+            'title="下载链接已并入提取码，打开即可自动填入">⬇ 下载</a>' +
         '</td>';
       default:
         return '';
