@@ -14,7 +14,9 @@
   var OVERRIDE_KEY = 'vh.cfg.override';
   // 设置结构版本号：结构或默认值发生变更时递增，
   // 让浏览器里遗留的旧设置自动失效，避免覆盖新的默认配置
-  var OVERRIDE_SCHEMA = 2;
+  // v3：站点已更名为「泉心品 · 软件版本中心」——递增让各浏览器里
+  //     遗留的旧站名（泉心泉意 · 软件版本中心）覆盖配置自动失效
+  var OVERRIDE_SCHEMA = 3;
 
   var db = null;
   var editingId = null;
